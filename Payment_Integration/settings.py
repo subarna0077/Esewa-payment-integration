@@ -131,3 +131,6 @@ REST_FRAMEWORK = {
     ),
 }
 
+ESEWA_CONFIG = {
+    
+}

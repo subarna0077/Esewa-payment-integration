@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checkout - eSewa Payment</title>
+</head>
+<body>
+    <h1>Checkout</h1>
+    <p>Product: {{ product.name }}</p>
+    <p>Price: {{ product.price }}</p>
+    <p>Tax: {{ tax_amount }}</p>
+    <p>Total: {{ total_amount }}</p>
+
+    <form action="https://rc-epay.esewa.com.np/api/epay/main/v2/form" method="POST">
+        <!-- Required hidden fields for eSewa -->
+        <input type="hidden" name="amount" value="{{ product.price }}">
+        <input type="hidden" name="tax_amount" value="{{ tax_amount }}">
+        <input type="hidden" name="total_amount" value="{{ total_amount }}">
+        <input type="hidden" name="transaction_uuid" value="{{ transaction_uuid }}">
+        <input type="hidden" name="product_code" value="{{product_code}}">
+        <input type="hidden" name="product_service_charge" value="0">
+        <input type="hidden" name="product_delivery_charge" value="0">
+        <input type="hidden" name="success_url" value="http://localhost:8000/esewa/success/">
+        <input type="hidden" name="failure_url" value="http://localhost:8000/esewa/failure/">
+
+        <!-- Signature & signed fields -->
+        <input type="hidden" name="signed_field_names" value="total_amount,transaction_uuid,product_code">
+        <input type="hidden" name="signature" value="{{ signature }}">
+
+        <!-- Pay Button -->
+        <button type="submit">Pay with eSewa</button>
+    </form>
+</body>
+</html>
